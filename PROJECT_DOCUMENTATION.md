@@ -1,151 +1,435 @@
 # CampusConnect – Project Documentation
 
-Course: Web Technology (24M15CA212) | Program: MCA, 3rd Semester | Minor Group Project
+**Project Title:** CampusConnect – College Event & Student Activity Management System  
+**Course:** Web Technology (24M15CA212)  
+**Program:** MCA, 3rd Semester  
+**Project Type:** Minor Project  
+**Developer:** Utkarsh Jaiswal  
+**Institution:** Jaypee Institute of Information Technology, Noida
 
-Members: Ujval Verma (992510170012), Utkarsh Jaiswal (992510170018), Kartik Kumar (992510170028), Md. Fahad (992510170029)
+---
 
 ## 1. Abstract
-CampusConnect is a web application that keeps college events, student registrations and feedback in one MySQL database. Students browse events, register, cancel and give feedback. Administrators manage events, categories, students, registrations and feedback through a protected panel. It is built with HTML5, CSS3, JavaScript, PHP and MySQL on XAMPP.
+
+CampusConnect is a web application that manages college events, student registrations and feedback through a central MySQL database. Students can browse events, register, cancel registrations and submit feedback. Administrators can manage events, categories, student accounts, registrations and feedback through a protected administration panel.
+
+The application is developed using HTML5, CSS3, JavaScript, PHP and MySQL, and is intended to run locally using XAMPP.
 
 ## 2. Introduction
-Events such as seminars, workshops, cultural programmes and sports meets are an important part of college life. Their information and registrations are usually handled manually. CampusConnect provides one platform for this work.
+
+Seminars, workshops, cultural programmes, technical events and sports activities are important parts of college life. In many cases, event announcements and registrations are handled through notice boards, messaging groups, paper forms or informal lists. This can make information difficult to track and update.
+
+CampusConnect provides a central web-based system for publishing event information, handling student registrations and maintaining feedback records.
 
 ## 3. Objectives
-1. Keep all event information in one place.
+
+1. Maintain college event information in one central platform.
 2. Provide student registration and login.
-3. Let students search events, view details and register.
-4. Let the administrator manage events and categories.
-5. Track registrations for every event.
-6. Collect and review feedback.
-7. Store data securely with validation and a protected admin panel.
+3. Allow students to search for events, view details and register.
+4. Allow administrators to manage events and categories.
+5. Maintain registration records for each event.
+6. Collect and review student feedback.
+7. Store application data in MySQL with input validation and protected access.
 
 ## 4. Problem Statement
-Event details are spread across notice boards and messaging groups, registrations are on paper, counting participants is hard, feedback is irregular and records are scattered. A central web system removes these problems.
+
+Event information is often distributed across multiple channels. Registrations may be collected through paper forms or informal lists, making it difficult to prevent duplicate entries, monitor participant capacity or maintain accurate records. Feedback may also be collected inconsistently.
+
+A centralised web application can simplify event discovery, registration management and feedback collection.
 
 ## 5. Existing System
-Manual notices, group messages, paper registration lists and verbal feedback. It is slow, error-prone and hard to search or update.
+
+The traditional process may involve:
+
+- Event announcements through notice boards and messaging groups.
+- Manual or spreadsheet-based registration lists.
+- Manual participant counting.
+- Separate or irregular feedback collection.
+- Records stored in multiple locations.
+
+These processes can be time-consuming and difficult to maintain.
 
 ## 6. Proposed System
-A database-driven web application with separate student and administrator panels, automatic duplicate and capacity checks, deadline checks and a feedback system.
+
+CampusConnect is a database-driven web application with separate public, student and administrator functionality.
+
+The proposed system provides:
+
+- Public event browsing and search.
+- Student account registration and authentication.
+- Event registration and cancellation.
+- Duplicate, deadline and capacity checks.
+- Administrator management of events, categories and student accounts.
+- Feedback collection and review.
+- Centralised relational data storage.
 
 ## 7. Methodology
-Client-server architecture with ordinary form submission and page reload (no AJAX). Phases: requirements analysis, system design, database design, implementation, testing, deployment on XAMPP.
+
+CampusConnect follows a client-server architecture. The client side uses HTML5 and CSS3, with JavaScript for form validation, DOM manipulation and event handling. The server side uses PHP for application logic and MySQL for data storage.
+
+The application uses standard HTML form submissions. A submitted form is processed by PHP, which validates the request, performs the required database operation and returns the resulting page.
+
+Development phases:
+
+1. Requirement analysis.
+2. System and interface design.
+3. Database design.
+4. Application implementation.
+5. Validation and testing.
+6. Local deployment using XAMPP.
 
 ## 8. System Requirements
-Hardware: any computer with 2 GB RAM or more, 1 GB free disk space, a modern web browser.
-Software: Windows, Linux or macOS; XAMPP with PHP 8 or newer, Apache, MySQL or MariaDB; phpMyAdmin; Visual Studio Code. No internet is needed to run the application.
 
-## 9. Technologies
-- HTML5: page structure, forms, tables.
-- CSS3: design system with variables, flexbox, grid and media queries for responsive layout.
-- JavaScript: DOM manipulation, event handling, form validation, arrays, objects, loops with break and continue, functions, string processing, Date object, window.confirm, cookies.
-- PHP (MySQLi, prepared statements): sessions, cookies, authentication, validation, file upload, CSRF tokens.
-- MySQL: relational storage with keys and constraints.
+### Hardware
+
+- A computer capable of running XAMPP.
+- At least 2 GB RAM recommended.
+- At least 1 GB free disk space.
+- A modern web browser.
+
+### Software
+
+- Windows, Linux or macOS.
+- XAMPP with PHP 8 or newer.
+- Apache web server.
+- MySQL or MariaDB.
+- phpMyAdmin.
+- Visual Studio Code or another code editor.
+
+The application can run locally without an internet connection after the required software is installed.
+
+## 9. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Page structure, forms and tables |
+| CSS3 | Styling, responsive layout, Flexbox, Grid and media queries |
+| JavaScript | DOM manipulation, event handling and client-side validation |
+| PHP 8+ | Server-side logic, authentication, sessions, validation and file uploads |
+| MySQL / MariaDB | Relational data storage |
+| MySQLi | Database connectivity and prepared statements |
+| XAMPP | Local Apache and MySQL environment |
+| phpMyAdmin | Database administration |
+| Visual Studio Code | Code editing and development |
 
 ## 10. System Architecture
-Browser (HTML, CSS, JavaScript) sends a form request to Apache. PHP checks the session, validates input, queries MySQL with prepared statements, then returns a new HTML page. Write operations use POST, then redirect to a result page (Post/Redirect/Get).
 
-Reusable parts: `config/database.php`, `includes/functions.php` (helpers, CSRF, flash messages, icons, event card, image upload), `includes/auth.php` (access guards), header, footer, navbar and sidebars.
+The application follows this request flow:
+
+1. A user interacts with the application through a web browser.
+2. HTML forms send requests to the Apache server.
+3. PHP checks authentication and access permissions.
+4. PHP validates submitted data.
+5. MySQLi executes database queries using prepared statements.
+6. The server returns the resulting HTML page.
+
+```text
+┌─────────────────────────────┐
+│        User Browser         │
+│    HTML / CSS / JavaScript  │
+└──────────────┬──────────────┘
+               │ HTTP Request
+               ▼
+┌─────────────────────────────┐
+│        Apache Server        │
+│                             │
+│       PHP Application       │
+│ Authentication & Validation│
+│       Business Logic       │
+└──────────────┬──────────────┘
+               │ MySQLi
+               ▼
+┌─────────────────────────────┐
+│        MySQL Database       │
+│                             │
+│ Students · Admins · Events  │
+│ Categories · Registrations │
+│          Feedback           │
+└─────────────────────────────┘
+```
+
+Reusable application components include:
+
+- `config/database.php` – database connection.
+- `includes/functions.php` – common helpers, CSRF utilities, flash messages, icons, event-card rendering and image-upload helpers.
+- `includes/auth.php` – authentication and access-control helpers.
+- Shared header, footer, navigation and role-specific sidebars.
+
+Write operations use POST requests and redirect to a result page where appropriate (Post/Redirect/Get).
 
 ## 11. Database Design
-Database `campusconnect_db`, InnoDB, utf8mb4.
 
-| Table | Main columns |
+Database name: `campusconnect_db`  
+Storage engine: InnoDB  
+Character encoding: `utf8mb4`
+
+| Table | Main fields and purpose |
 |---|---|
-| students | id, full_name, roll_number (unique), email (unique), phone, department, semester, password (hash), status, created_at, updated_at |
-| admins | id, name, email (unique), password (hash), created_at, updated_at |
-| categories | id, name (unique), description, created_at, updated_at |
-| events | id, category_id (FK), title, description, event_date, start_time, end_time, venue, max_participants, registration_deadline, image, status, is_featured, created_at, updated_at |
-| registrations | id, student_id (FK), event_id (FK), registered_at; UNIQUE(student_id, event_id) |
-| feedback | id, student_id (FK), event_id (FK), rating 1-5, comments, created_at; UNIQUE(student_id, event_id) |
+| `students` | `id`, `full_name`, `roll_number`, `email`, `phone`, `department`, `semester`, password hash, status and timestamps |
+| `admins` | `id`, `name`, `email`, password hash and timestamps |
+| `categories` | `id`, `name`, `description` and timestamps |
+| `events` | `id`, `category_id`, `title`, `description`, event date, start/end time, venue, maximum participants, registration deadline, image, status and featured flag |
+| `registrations` | `id`, `student_id`, `event_id`, registration timestamp |
+| `feedback` | `id`, `student_id`, `event_id`, rating, comments and creation timestamp |
 
-## 12. Relationships
-- One category has many events (`ON DELETE RESTRICT`, so a category with events cannot be deleted).
-- One student has many registrations and many feedback entries (`ON DELETE CASCADE`).
-- One event has many registrations and many feedback entries (`ON DELETE CASCADE`). Before an event is deleted, the admin is warned how many registrations will be removed, and the result message reports it.
+### Database constraints
 
-## 13. Modules
-1. Public website: home, about, contact, events with search and filters, event details.
-2. Student management: registration, login, logout, dashboard, profile, edit profile, change password, sessions, cookie.
-3. Admin management: login, dashboard, events CRUD with image upload, categories CRUD, students list, details and activate or deactivate.
-4. Registration and feedback: register, duplicate prevention, deadline and past-event checks, capacity check, cancel, history, feedback, registration report, feedback view.
+- Student roll numbers and email addresses are unique.
+- Administrator email addresses are unique.
+- Category names are unique.
+- A registration has a unique `(student_id, event_id)` combination.
+- Feedback has a unique `(student_id, event_id)` combination.
+- Foreign keys maintain relationships between students, events, categories, registrations and feedback.
 
-## 14. Four-Member Contribution
+## 12. Entity Relationships
 
-| Member | Module | Files |
+- One category can contain multiple events.
+- One student can have multiple registrations.
+- One event can have multiple registrations.
+- One student can submit feedback for eligible events.
+- One event can receive feedback from multiple students.
+- A category with linked events cannot be deleted because category deletion is restricted.
+- Related registration and feedback records use the configured cascading rules when a student or event is deleted.
+
+## 13. Functional Modules
+
+The system is divided into six functional modules.
+
+### M1 – Public Website & Event Discovery
+
+**Purpose:** Provide public access to college event information.
+
+**Functions:**
+- Home page.
+- About and Contact pages.
+- Event listing.
+- Event search and category filters.
+- Event details page.
+- Featured and upcoming event display.
+- Shared public navigation and layout.
+
+**Main implementation areas:** `index.php`, `about.php`, `contact.php`, `events.php`, `event-details.php`, shared header, footer, navbar and public CSS.
+
+### M2 – Student Management & Authentication
+
+**Purpose:** Manage student accounts and secure access to student functionality.
+
+**Functions:**
+- Student registration.
+- Student login and logout.
+- Session management.
+- Student dashboard.
+- Profile viewing and editing.
+- Password change.
+- Authentication and role-based access checks.
+- Remember-email functionality through cookies, where enabled.
+
+**Main implementation areas:** `auth/register.php`, `auth/login.php`, `auth/logout.php`, `student/dashboard.php`, `student/profile.php`, `student/edit-profile.php`, `student/change-password.php`, authentication helpers and student styles.
+
+### M3 – Admin & Event Management
+
+**Purpose:** Provide administrators with tools to manage application content and student accounts.
+
+**Functions:**
+- Administrator login.
+- Admin dashboard.
+- Create, read, update and delete events.
+- Event image upload and validation.
+- Create, update and delete categories.
+- View student records and details.
+- Activate or deactivate student accounts.
+
+**Main implementation areas:** `auth/admin-login.php`, admin dashboard and management pages, event form, admin sidebar, admin CSS and upload directory.
+
+### M4 – Event Registration Management
+
+**Purpose:** Handle student registrations and enforce event registration rules.
+
+**Functions:**
+- Register for an event.
+- Prevent duplicate registrations.
+- Check registration deadlines.
+- Prevent registration for past events.
+- Check available participant capacity.
+- Cancel eligible registrations.
+- View registration history.
+
+**Main implementation areas:** student registration, cancellation and registration-history pages, together with related database constraints and validation logic.
+
+### M5 – Feedback & Reporting
+
+**Purpose:** Collect student feedback and provide administrators with event activity information.
+
+**Functions:**
+- Submit event ratings and comments.
+- Restrict feedback to eligible event registrations.
+- Prevent duplicate feedback for the same event.
+- View feedback in the admin panel.
+- View registrations filtered by event.
+
+**Main implementation areas:** student feedback page, admin feedback page and admin registration report.
+
+### M6 – Database, Security & Shared Components
+
+**Purpose:** Provide common infrastructure used by the other modules.
+
+**Functions:**
+- Database connection and configuration.
+- Relational database schema and constraints.
+- Reusable PHP functions.
+- CSRF token generation and validation.
+- Flash messages.
+- Shared headers, footers, navigation and sidebars.
+- Common JavaScript functionality.
+- Secure database access and output handling.
+
+**Main implementation areas:** `config/database.php`, `includes/functions.php`, `includes/flash-message.php`, shared layout files, `assets/js/script.js` and `database.sql`.
+
+## 14. Module-wise Work Distribution
+
+The following table describes the functional distribution of the application. It is a module-based breakdown, not a person-wise assignment table.
+
+| Module | Work area | Deliverables |
 |---|---|---|
-| Ujval Verma (992510170012) | Frontend and Public Website | index.php, about.php, contact.php, events.php, event-details.php, includes/header.php, footer.php, navbar.php, assets/css/style.css, assets/images/ |
-| Utkarsh Jaiswal (992510170018) | Student Management and Authentication | auth/register.php, login.php, logout.php; student/dashboard.php, profile.php, edit-profile.php, change-password.php; includes/auth.php, student-sidebar.php; assets/css/auth.css, student.css |
-| Kartik Kumar (992510170028) | Admin and Event Management | auth/admin-login.php; admin/dashboard.php, events.php, add-event.php, edit-event.php, delete-event.php, categories.php, students.php; includes/event-form.php, admin-sidebar.php; assets/css/admin.css; uploads/ |
-| Md. Fahad (992510170029) | Event Registration and Feedback | student/register-event.php, cancel-registration.php, my-registrations.php, feedback.php; admin/registrations.php, feedback.php |
-
-Shared: config/database.php, includes/functions.php, includes/flash-message.php, assets/js/script.js, database.sql, documentation.
+| M1 | Public Website & Event Discovery | Public pages, event listing, search, filters and event details |
+| M2 | Student Management & Authentication | Registration, login, dashboard, profile, password and sessions |
+| M3 | Admin & Event Management | Admin panel, event CRUD, categories and student account management |
+| M4 | Event Registration Management | Registration, cancellation, capacity, deadline and duplicate checks |
+| M5 | Feedback & Reporting | Feedback submission, rating validation, admin feedback and registration reports |
+| M6 | Database, Security & Shared Components | Database schema, connection, reusable helpers, CSRF, flash messages and shared scripts |
 
 ## 15. Functional Requirements
-- Visitors can view home, about, contact, events and event details.
-- Students can register, log in, edit profile, change password, register for and cancel events, and submit feedback.
-- Administrators can log in, manage events, categories and students, view registrations by event and read feedback.
-- The system blocks duplicate registrations, registrations after the deadline, registrations for past events, registrations beyond capacity and duplicate feedback.
+
+- Visitors can access public pages and browse event details.
+- Students can create accounts and authenticate.
+- Students can edit profile details and change passwords.
+- Students can register for and cancel eligible events.
+- Students can view their registration history.
+- Eligible students can submit event feedback.
+- Administrators can authenticate through a protected login.
+- Administrators can manage events, categories and student accounts.
+- Administrators can view registrations and feedback.
+- The system checks duplicate registrations, registration deadlines, past events and event capacity.
+- The system prevents duplicate feedback for the same student and event.
 
 ## 16. Non-Functional Requirements
-- Security: password_hash and password_verify, prepared statements, htmlspecialchars output, CSRF tokens, session ID regeneration at login, role-based access guards, image validation (extension, MIME type, size, random file name), PHP execution blocked in uploads.
-- Usability: consistent responsive design for desktop, tablet and mobile.
-- Reliability: database constraints and transactions for registration; raw database errors are never shown to users.
-- Maintainability: simple folder structure and reusable includes.
-- Portability: runs on any XAMPP setup without internet.
 
-## 17. Testing
+### Security
+- Passwords are stored using password hashing.
+- Password verification uses PHP password verification functions.
+- Prepared statements are used for database queries.
+- Output is escaped before display.
+- CSRF tokens protect relevant form actions.
+- Session identifiers are regenerated at login.
+- Role-based access guards protect student and admin pages.
+- Uploaded images are validated by extension, MIME type and size.
+- Uploaded filenames are randomized.
+- PHP execution is blocked in the uploads directory.
 
-Honest status: the development environment used to generate this project did not have PHP or MySQL installed, so the application could not be executed there. Only the following checks were performed: JavaScript syntax check with Node.js, bracket and string balance scan of every PHP file, and manual review of every SQL statement and link. The test cases below must be run by the team on XAMPP before the demonstration; write the result in the last column.
+### Usability
+- Consistent interface across public, student and admin sections.
+- Responsive layouts for desktop, tablet and mobile.
+- Clear feedback messages for user actions.
 
-| No. | Test | Steps | Expected Result | Result |
-|---|---|---|---|---|
-| 1 | Database import | Import database.sql in phpMyAdmin | 6 tables, 12 events, 6 categories, 1 admin, 3 students | |
-| 2 | Home page | Open /campusconnect/ | Featured and upcoming events, categories, statistics shown | |
-| 3 | Student registration | Fill valid form | Redirect to login with success message | |
-| 4 | Duplicate account | Register again with same email or roll number | Error message, no new row | |
-| 5 | Validation | Weak password, bad phone, bad email | Browser and server errors shown | |
-| 6 | Student login | aarav@example.com / Student@123 | Student dashboard opens | |
-| 7 | Wrong login | Wrong password | Error message | |
-| 8 | Remember email | Tick remember, logout, open login | Email pre-filled | |
-| 9 | Admin login | admin@campusconnect.local / Admin@123 | Admin dashboard opens | |
-| 10 | Logout | Click Logout | Redirect to home, panels inaccessible | |
-| 11 | Session protection | Open /student/dashboard.php and /admin/dashboard.php logged out | Redirect to login | |
-| 12 | Role separation | Student opens /admin/dashboard.php | Redirect to admin login | |
-| 13 | Event search | Search "hackathon", choose category | Matching events only | |
-| 14 | Register for event | Student clicks Register on an open event | Appears in My Registrations | |
-| 15 | Duplicate registration | Register again for same event | Error message | |
-| 16 | Capacity | Register a 4th student for Open Mic Evening (3 seats, 3 taken) | Shown as Full, registration refused | |
-| 17 | Deadline and past event | Open past event or event with passed deadline | Register button disabled | |
-| 18 | Cancel registration | Cancel from My Registrations and confirm | Row removed, seat freed | |
-| 19 | Feedback | Open Feedback as aarav, Priya or any student with past registrations | Only past registered events listed; one submission per event | |
-| 20 | Duplicate feedback | Submit again for same event | Event no longer listed | |
-| 21 | Add event | Admin adds event with image | Event appears on public list | |
-| 22 | Image validation | Upload .php or renamed text file | Rejected with message | |
-| 23 | Edit event | Change venue and seats | Saved; seats below current registrations rejected | |
-| 24 | Delete event | Delete event with registrations | Confirmation shows count; event and registrations removed | |
-| 25 | Categories | Add, edit, delete empty category; delete category with events | Empty one works; one with events is refused | |
-| 26 | Student management | Deactivate a student then try login | Login refused; reactivate restores access | |
-| 27 | Registrations report | Filter by event | Only that event's registrations shown | |
-| 28 | Admin feedback | Open Feedback | All feedback and average rating shown | |
-| 29 | Change password | Change student password, login with new one | Works; old password fails | |
-| 30 | Responsive | Resize browser to 400 px wide | Menu collapses, cards stack, sidebar toggles | |
+### Reliability
+- Database constraints protect record relationships.
+- Registration operations use appropriate database safeguards.
+- Raw database errors are not displayed to end users.
+
+### Maintainability
+- Organised folder structure.
+- Reusable includes and helper functions.
+- Separate application, configuration, asset and database files.
+
+### Portability
+- Runs on a local XAMPP installation.
+- Does not require an external hosted backend for local operation.
+
+## 17. Testing Plan
+
+The following test cases should be executed on a local XAMPP setup. Record the actual result after running each test.
+
+| No. | Test case | Steps | Expected result | Actual result |
+|---:|---|---|---|---|
+| 1 | Database import | Import `database.sql` in phpMyAdmin | Database and tables are created | Pending |
+| 2 | Home page | Open `/campusconnect/` | Home page and event content load | Pending |
+| 3 | Student registration | Submit valid registration details | Account is created and success message appears | Pending |
+| 4 | Duplicate account | Register with an existing email or roll number | Duplicate account is rejected | Pending |
+| 5 | Input validation | Submit invalid email, phone or weak password | Invalid input is rejected | Pending |
+| 6 | Student login | Log in with valid demo credentials | Student dashboard opens | Pending |
+| 7 | Incorrect login | Submit an incorrect password | Login is rejected with an error message | Pending |
+| 8 | Logout | Log out from student panel | Session ends and protected pages are inaccessible | Pending |
+| 9 | Admin login | Log in with valid admin credentials | Admin dashboard opens | Pending |
+| 10 | Session protection | Open a protected page while logged out | User is redirected to the appropriate login page | Pending |
+| 11 | Role separation | Student attempts to open an admin page | Access is denied or redirected | Pending |
+| 12 | Event search | Search by event title and category | Matching events are displayed | Pending |
+| 13 | Event registration | Register for an available event | Registration appears in student history | Pending |
+| 14 | Duplicate registration | Register again for the same event | Duplicate registration is rejected | Pending |
+| 15 | Capacity validation | Attempt registration after event reaches capacity | Registration is refused | Pending |
+| 16 | Deadline validation | Attempt registration after deadline | Registration is refused | Pending |
+| 17 | Past event validation | Attempt registration for a past event | Registration is refused | Pending |
+| 18 | Cancellation | Cancel an eligible registration | Registration is removed and capacity is updated | Pending |
+| 19 | Feedback | Submit feedback for an eligible event | Feedback is stored | Pending |
+| 20 | Duplicate feedback | Submit feedback again for the same event | Duplicate feedback is rejected | Pending |
+| 21 | Add event | Admin creates an event | Event appears in the event listing | Pending |
+| 22 | Image validation | Upload an invalid or disallowed file | Upload is rejected | Pending |
+| 23 | Edit event | Admin updates event details | Updated details are saved | Pending |
+| 24 | Delete event | Admin deletes an event | Confirmation is shown and configured related records are handled | Pending |
+| 25 | Category management | Add, edit and delete categories | Category operations follow relationship constraints | Pending |
+| 26 | Student management | Deactivate a student and attempt login | Deactivated account cannot log in | Pending |
+| 27 | Registration report | Filter registrations by event | Only matching registrations are shown | Pending |
+| 28 | Admin feedback | Open admin feedback page | Feedback and ratings are displayed | Pending |
+| 29 | Password change | Change password and log in again | New password works; old password fails | Pending |
+| 30 | Responsive layout | Resize browser to mobile width | Layout remains usable on narrow screens | Pending |
+
+**Testing status:** This table is a test plan, not a claim that all tests have passed. Execute the tests in XAMPP and replace `Pending` with the actual result.
 
 ## 18. Installation
-See README.md for the step-by-step XAMPP installation and default credentials.
+
+1. Install XAMPP with PHP 8 or newer.
+2. Start Apache and MySQL.
+3. Copy the project folder into `C:\xampp\htdocs\`.
+4. Import `database.sql` using phpMyAdmin.
+5. Check the database credentials in `config/database.php`.
+6. Open `http://localhost/campusconnect/`.
+
+Refer to `README.md` for the detailed setup instructions and local demonstration credentials.
 
 ## 19. Expected Outcomes
-A working event management system with separate student and admin panels, validated and secure data handling, organised registration records and collected feedback.
+
+- A web-based college event management application.
+- Separate public, student and administrator interfaces.
+- Centralised event and category management.
+- Online event registration and cancellation.
+- Organised registration history.
+- Student feedback collection and administrative review.
+- Relational storage with validation and access controls.
 
 ## 20. Limitations
-- No email or SMS notifications.
-- No password reset by email; the administrator must help students who forget passwords.
-- Contact page shows details and an email link; messages are not stored.
-- Only one administrator account is provided by default and there is no screen to add more.
-- No QR code attendance or certificates.
+
+- Email and SMS notifications are not included.
+- Password reset through email is not available.
+- Contact messages are not stored in the database.
+- The default setup provides one administrator account.
+- QR-code attendance and certificate generation are not included.
+- The application uses standard form submissions and page reloads.
 
 ## 21. Future Scope
-Email notifications, password reset, attendance marking, certificate generation, multiple admin roles, downloadable reports, and a mobile application.
+
+- Email notifications for event updates and registration confirmations.
+- Password reset functionality.
+- QR-code attendance tracking.
+- Automatic certificate generation.
+- Multiple administrator roles.
+- Downloadable event and registration reports.
+- Mobile application integration.
 
 ## 22. Conclusion
-CampusConnect replaces scattered manual event handling with one organised, database-driven web system, built only with the technologies in the Web Technology syllabus.
+
+CampusConnect provides a centralised web-based approach to college event discovery, student registration, event administration and feedback management. By combining PHP, MySQL, HTML, CSS and JavaScript, the application brings these activities into one organised system that can be operated locally using XAMPP.
+
+---
+
+**Prepared by:** Utkarsh Jaiswal  
+**Programme:** Master of Computer Applications (MCA)  
+**Institution:** Jaypee Institute of Information Technology, Noida
