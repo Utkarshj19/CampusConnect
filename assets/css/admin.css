@@ -1,0 +1,5 @@
+@import url("student.css");
+:root{--side:#07142b}
+.sidebar nav a.active{background:var(--primary)}
+.stat-icon{background:#e0e9ff}
+.table th{background:#eef2fb}
